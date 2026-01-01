@@ -1,0 +1,27 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 30px;
+}
+
+input, textarea {
+  display: block;
+  width: 320px;
+  margin: 10px 0;
+  padding: 8px;
+}
+
+textarea {
+  height: 120px;
+}
+
+button {
+  padding: 8px 16px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.blog {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 10px;
+}
