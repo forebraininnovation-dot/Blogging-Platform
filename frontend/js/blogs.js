@@ -48,10 +48,34 @@ function editBlog(id, t, c) {
 }
 
 function deleteBlog(id) {
+  if (!token) {
+    alert("You must be logged in to delete a blog");
+    return;
+  }
+
   fetch(`${API}/blogs/${id}`, {
     method: "DELETE",
-    headers: { "Authorization": token }
-  }).then(loadBlogs);
+    headers: {
+      "Authorization": token
+    }
+  })
+    .then(res => {
+      if (!res.ok) {
+        return res.json().then(err => {
+          throw new Error(err.message || "Delete failed");
+        });
+      }
+      return res.json();
+    })
+    .then(data => {
+      alert(data.message || "Blog deleted successfully");
+      loadBlogs();
+    })
+    .catch(err => {
+      alert(err.message);
+      console.error("Delete error:", err);
+    });
 }
+
 
 loadBlogs();
